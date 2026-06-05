@@ -1,19 +1,192 @@
-@import "./kit/variables";
-@import "./kit/mixins";
-@import "header";
-@import "menu";
-@import "text-section";
-@import "video-section";
-@import "footer";
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
 
-// Global stillar barcha importlardan KEYIN turishi kerak
+// Font Face Integration
 @font-face {
-  font-family: Osvald;
-  src: url("../assets/fonts/font-osvald.ttf") format("truetype");
+  font-family: Oswald;
+  src: url('../assets/fonts/font-osvald.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+// Base Setup Reset
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  font-family: $font-main;
-  background-color: #f8f9fa;
+  background-color: $color-dark-bg;
+
+  @include apply-typography(16px, 400, 1.5, $color-text-pure);
+
+  overflow-x: hidden;
+}
+
+// Infinite Logo Spin & Scale Animation Properties
+// Esli kodni o'rniga buni yozing:
+@keyframes infinite-logo-transform {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.08) rotate(180deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+// Header Navigation Architecture
+.header {
+  background-color: rgba($color-surface, 0.95);
+  border-bottom: 1px solid rgba($color-cyan-accent, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  &__wrapper {
+    @include display-flex-layout(space-between, center);
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  &__logo {
+  width: 90px;
+  height: auto;
+  display: block;
+  animation: infinite-logo-transform 12s infinite linear;
+  }
+
+  &__toggle,
+  &__burger {
+    display: none; // Completely hidden on desktop layouts
+  }
+}
+
+// Navigation Styling Links
+.navigation {
+  &__list {
+    @include display-flex-layout(flex-end, center);
+
+    list-style: none;
+  }
+
+  &__item {
+    margin-left: 35px;
+  }
+
+  &__link {
+    @include apply-typography(18px, 400, 1.2, $color-text-pure);
+
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    @include interactive-underline-effect;
+
+    &--active {
+      color: $color-cyan-accent;
+
+      &::after {
+        width: 100%;
+      }
+    }
+
+    &--email {
+      font-weight: 500;
+      color: rgba($color-text-pure, 0.85);
+    }
+  }
+}
+
+// Content Layout Typography Text Section
+.text-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+
+  &__title {
+    @include apply-typography(44px, 700, 1.3, $color-text-pure);
+
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+  }
+
+  &__description {
+    @include apply-typography(20px, 300, 1.6, $color-text-muted);
+  }
+}
+
+// Video Simulation Block Section
+.video-section {
+  width: 100%;
+  height: 480px;
+  background:
+    radial-gradient(circle, rgb(22 24 32 / 40%) 0%, rgb(13 14 18 / 90%) 100%),
+    url('../assets/stars.png') no-repeat center center/cover;
+
+  @include display-flex-layout(center, center);
+
+  margin-bottom: 60px;
+
+  &__overlay {
+    text-align: center;
+  }
+
+  &__heading {
+    @include apply-typography(32px, 600, 1.4, $color-text-pure);
+
+    margin-bottom: 30px;
+  }
+
+  &__button {
+    background-color: transparent;
+    border: 2px solid $color-cyan-accent;
+    padding: 14px 36px;
+    border-radius: 4px;
+    cursor: pointer;
+
+    @include apply-typography(16px, 500, 1, $color-cyan-accent);
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition:
+      transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      background-color 0.3s ease,
+      color 0.3s ease;
+
+    @include display-flex-layout(center, center);
+
+    gap: 10px;
+
+    &:hover {
+      background-color: $color-cyan-accent;
+      color: $color-dark-bg;
+
+      // Precision requirements: Rotate and transform on hover interaction
+      transform: scale(1.06) rotate(3deg);
+    }
+  }
+
+  &__icon {
+    font-size: 14px;
+  }
+}
+
+// Footer View Settings
+.footer {
+  background-color: $color-surface;
+  padding: 30px 20px;
+  border-top: 1px solid rgba($color-text-muted, 0.1);
+  text-align: center;
+
+  &__text {
+    @include apply-typography(14px, 300, 1.5, $color-text-muted);
+  }
 }

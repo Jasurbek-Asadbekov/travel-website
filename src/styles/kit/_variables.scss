@@ -1,5 +1,13 @@
-$primary-color: #007bff;
-$dark-color: #333;
-$white-color: #fff;
-$font-main: "Osvald", sans-serif;
-$breakpoint-mobile: 600px;
+// Brand Colors
+$color-dark-bg: #0d0e12;
+$color-surface: #161820;
+$color-cyan-accent: #00f3ff;
+$color-text-pure: #fff;
+$color-text-muted: #a0a5b5;
+
+// Typography Layout
+$font-stack-oswald: 'Oswald', sans-serif;
+
+// Responsive Layout Grid Breakpoints
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 480px;

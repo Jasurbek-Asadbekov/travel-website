@@ -1,98 +1,81 @@
 <!doctype html>
-<html lang="uz">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loyiha Sahifasi</title>
-    <link rel="stylesheet" href="./styles/style.min.css" />
+    <title>GAP Final Project</title>
+    <link rel="stylesheet" href="dist/style.css" />
+    <!-- Mobile styles applied for viewports smaller than 768px -->
+    <link rel="stylesheet" href="dist/mobile.css" media="screen and (max-width: 768px)" />
   </head>
-  <body>
-    <!-- Semantik Header va Navigatsiya -->
+  <body class="page">
+    <!-- HEADER COMPONENT -->
     <header class="header">
-      <div class="header__container">
-        <img
-          src="./assets/logo.png"
-          alt="Loyiha Logotipi"
-          class="header__logo"
-        />
+      <div class="header__wrapper">
+        <div class="header__logo-container">
+          <img src="assets/logo.png" alt="Company Logo" class="header__logo" />
+        </div>
 
-        <!-- Mobil qurilmalar uchun Burger Menu tugmasi -->
-        <button
-          class="header__burger-btn"
-          id="burgerBtn"
-          aria-label="Menuni ochish"
-        >
-          <span class="header__burger-line"></span>
-        </button>
+        <!-- CSS-driven Burger Menu Controller -->
+        <input type="checkbox" id="menu-toggle" class="header__toggle" />
+        <label for="menu-toggle" class="header__burger">
+          <span class="header__burger-icon"></span>
+        </label>
 
-        <nav class="menu" id="topMenu">
-          <ul class="menu__list">
-            <li class="menu__item">
-              <a href="#" class="menu__link menu__link--active">Asosiy</a>
+        <!-- NAVIGATION BLOCK -->
+        <nav class="navigation">
+          <ul class="navigation__list">
+            <li class="navigation__item">
+              <a href="#" class="navigation__link navigation__link--active">Home</a>
             </li>
-            <li class="menu__item">
-              <a href="#" class="menu__link">Xizmatlar</a>
+            <li class="navigation__item">
+              <a href="#" class="navigation__link">Services</a>
             </li>
-            <li class="menu__item">
-              <a href="#" class="menu__link">Biz haqimizda</a>
+            <li class="navigation__item">
+              <a href="#" class="navigation__link">About Us</a>
             </li>
-            <li class="menu__item">
-              <a href="#" class="menu__link">Kontaktlar</a>
+            <li class="navigation__item">
+              <a href="mailto:support@gap-tech.com" class="navigation__link navigation__link--email"
+                >support@gap-tech.com</a
+              >
             </li>
           </ul>
         </nav>
       </div>
     </header>
 
+    <!-- MAIN INTERACTIVE CONTENT -->
     <main class="main-content">
-      <!-- Matnli Bo'lim -->
+      <!-- TEXT SECTION -->
       <article class="text-section">
         <h1 class="text-section__title">
-          Zamonaviy Texnologiyalar <br />
-          Va Kelajak Imkoniyatlari
+          Advanced Digital Solutions <br />
+          For Modern High-Tech Enterprises
         </h1>
-        <p class="text-section__desc">
-          Bu yerda loyihangiz haqida batafsil ma'lumot joylashadi. Figma
-          dizayniga qarab matnlarni o'zgartirishingiz shart emas, asosiysi
-          struktura to'g'ri bo'lishi.
+        <p class="text-section__description">
+          We deliver robust architecture and unparalleled performance. <br />
+          Explore our cutting-edge storage options down below.
         </p>
-        <button class="text-section__btn">Batafsil</button>
       </article>
 
-      <!-- Video Bo'limi (Video yo'q, background rasm va tugma bor) -->
+      <!-- VIDEO SECTION (No HTML5 Video element used as per constraints; background-driven) -->
       <section class="video-section">
-        <h2 class="video-section__title">
-          Bizning Ish Jarayonimiz <br />
-          Videoda
-        </h2>
-        <button class="video-section__play-btn" aria-label="Videoni qo'yish">
-          &#9654;
-        </button>
+        <div class="video-section__overlay">
+          <h2 class="video-section__heading">Discover Our Ecosystem</h2>
+          <button class="video-section__button" type="button">
+            <span class="video-section__icon">&#9654;</span> Read More
+          </button>
+        </div>
       </section>
     </main>
 
-    <!-- Semantik Footer va Email havola -->
+    <!-- FOOTER COMPONENT -->
     <footer class="footer">
       <div class="footer__container">
-        <p class="footer__copy">&copy; 2026 Barcha huquqlar himoyalangan.</p>
-        <p class="footer__contact">
-          Bizga yozing:
-          <a href="mailto:info@example.com" class="footer__link"
-            >info@example.com</a
-          >
+        <p class="footer__text">
+          &copy; 2026 GAP Infrastructure. Engineered for speed and cross-browser accessibility.
         </p>
       </div>
     </footer>
-
-    <script>
-      // Mobil burger menu funksionalligi uchun kichik skript
-      const burgerBtn = document.getElementById("burgerBtn");
-      const topMenu = document.getElementById("topMenu");
-
-      burgerBtn.addEventListener("click", () => {
-        topMenu.classList.toggle("menu--open");
-        burgerBtn.classList.toggle("header__burger-btn--close");
-      });
-    </script>
   </body>
 </html>
