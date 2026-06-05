@@ -1,0 +1,42 @@
+.video-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 80px 20px;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
+    url("../assets/stars.png"); // yoki orqa fon rasmi
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  text-align: center;
+  color: $white-color;
+
+  &__title {
+    @include text-style(32px, 600, $white-color);
+
+    margin-bottom: 30px;
+  }
+
+  &__play-btn {
+    background-color: $white-color;
+    border: none;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 24px;
+    color: $primary-color;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 5px; // Uchburchak belgisini aniq markazlashtirish uchun
+
+    @include transition-smooth;
+
+    &:hover {
+      transform: scale(1.1) rotate(10deg);
+      cursor: pointer;
+      background-color: $primary-color;
+      color: $white-color;
+    }
+  }
+}

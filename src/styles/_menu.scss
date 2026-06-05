@@ -7,7 +7,7 @@
   }
 
   &__item {
-    margin-left: 20px;
+    margin-left: 30px;
   }
 
   &__link {
@@ -16,7 +16,7 @@
     @include text-style(16px, 500, $dark-color);
 
     position: relative;
-    padding-bottom: 5px;
+    padding: 5px 0;
 
     @include transition-smooth;
 
