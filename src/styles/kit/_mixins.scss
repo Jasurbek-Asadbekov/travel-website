@@ -1,38 +1,16 @@
 @use 'variables' as *;
 
-// Flexbox Grid Alignment Helper
-@mixin display-flex-layout($justify: center, $align: center, $direction: row) {
+@mixin flex-align-center($justify: center, $direction: row) {
   display: flex;
   justify-content: $justify;
-  align-items: $align;
+  align-items: center;
   flex-direction: $direction;
 }
 
-// Typography Optimization System
-@mixin apply-typography($size, $weight, $line-height, $color, $font: $font-stack-oswald) {
+@mixin text-style-apply($size, $weight, $height, $color) {
   font-size: $size;
   font-weight: $weight;
-  line-height: $line-height;
+  line-height: $height;
   color: $color;
-  font-family: $font;
-}
-
-// Interactive Hover State Line Link Indicator
-@mixin interactive-underline-effect {
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: $color-cyan-accent;
-    transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  &:hover::after {
-    width: 100%;
-  }
+  font-family: $font-oswald-stack;
 }

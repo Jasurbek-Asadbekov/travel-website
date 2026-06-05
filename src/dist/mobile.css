@@ -1,0 +1,103 @@
+@media screen and (max-width: 768px) {
+  .header__burger {
+    display: block;
+    width: 25px;
+    height: 18px;
+    position: relative;
+    cursor: pointer;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header__burger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .header__burger-line::before, .header__burger-line::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, top 0.3s ease;
+  }
+  .header__burger-line::before {
+    top: 0;
+  }
+  .header__burger-line::after {
+    bottom: 0;
+  }
+  .header__checkbox:checked ~ .header__burger .header__burger-line {
+    background-color: transparent;
+  }
+  .header__checkbox:checked ~ .header__burger .header__burger-line::before {
+    transform: rotate(45deg);
+    top: 8px;
+  }
+  .header__checkbox:checked ~ .header__burger .header__burger-line::after {
+    transform: rotate(-45deg);
+    bottom: 8px;
+  }
+  .menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(45, 81, 71, 0.98);
+    z-index: 1500;
+    transition: right 0.4s ease;
+    padding-top: 100px;
+  }
+  .menu__list {
+    flex-direction: column;
+    align-items: center;
+  }
+  .menu__item {
+    margin-left: 0;
+    margin-bottom: 25px;
+  }
+  .menu__link {
+    font-size: 20px;
+  }
+  .header__checkbox:checked ~ .menu {
+    right: 0;
+  }
+  .hero-block {
+    height: 480px;
+  }
+  .hero-block__title {
+    font-size: 34px;
+  }
+  .info-section {
+    margin: 40px auto;
+  }
+  .info-section__headline {
+    font-size: 24px;
+  }
+  .info-section__columns {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .video-card {
+    height: 420px;
+  }
+  .video-card__title {
+    font-size: 22px;
+  }
+  .footer__container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 35px;
+  }
+  .footer__copyright {
+    text-align: center;
+  }
+}
+
+/*# sourceMappingURL=mobile.css.map */

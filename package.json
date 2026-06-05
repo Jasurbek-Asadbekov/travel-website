@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "GAP Final Project Screen 4",
   "main": "src/index.html",
-  "scripts": {
+"scripts": {
     "test": "jest --reporters=jest-junit",
     "build": "echo \"Dummy build script for Autocode\"",
     "compile": "sass src/styles/style.scss src/dist/style.css && sass src/styles/mobile.scss src/dist/mobile.css",

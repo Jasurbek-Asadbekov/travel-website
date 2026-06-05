@@ -1,137 +1,127 @@
 @use 'kit/variables' as *;
 @use 'kit/mixins' as *;
 
-@media screen and (max-width: $breakpoint-tablet) {
-  // Display Mobile Hamburger Bars Layout
+@media screen and (max-width: 768px) {
+  
+  // Header Mobile View Settings
   .header {
     &__burger {
       display: block;
-      width: 30px;
-      height: 24px;
+      width: 25px;
+      height: 18px;
       position: relative;
       cursor: pointer;
       z-index: 2000;
-
-      @include display-flex-layout(center, center);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    &__burger-icon {
+    &__burger-line {
+      display: block;
       width: 100%;
       height: 2px;
-      background-color: $color-text-pure;
-      display: block;
-      position: relative;
-      transition: background-color 0.3s ease;
-
-      &::before,
-      &::after {
+      background-color: $color-white-pure;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      
+      &::before, &::after {
         content: '';
+        position: absolute;
         width: 100%;
         height: 2px;
-        background-color: $color-text-pure;
-        position: absolute;
-        left: 0;
-        transition:
-          transform 0.3s ease,
-          top 0.3s ease;
+        background-color: $color-white-pure;
+        transition: transform 0.3s ease, top 0.3s ease;
       }
-
-      &::before {
-        top: -8px;
-      }
-
-      &::after {
-        top: 8px;
-      }
+      &::before { top: 0; }
+      &::after { bottom: 0; }
     }
   }
 
-  // Active States Toggle Transformations (Burger transforms into an X close button)
-  .header__toggle:checked ~ .header__burger {
-    .header__burger-icon {
+  // Hamburger active transform to close character symbol X
+  .header__checkbox:checked ~ .header__burger {
+    .header__burger-line {
       background-color: transparent;
-
       &::before {
         transform: rotate(45deg);
-        top: 0;
-        background-color: $color-cyan-accent;
+        top: 8px;
       }
-
       &::after {
         transform: rotate(-45deg);
-        top: 0;
-        background-color: $color-cyan-accent;
+        bottom: 8px;
       }
     }
   }
 
-  // Menu Slide-In Drawer Panel System Overlay
-  .navigation {
+  // Drawer slide out menu system panel
+  .menu {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 80%;
-    max-width: 340px;
+    width: 100%;
     height: 100vh;
-    background-color: rgba($color-dark-bg, 0.98);
-    box-shadow: -5px 0 25px rgb(0 0 0 / 50%);
+    background-color: rgba($color-green-brand, 0.98);
     z-index: 1500;
-    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    padding: 100px 40px;
+    transition: right 0.4s ease;
+    padding-top: 100px;
 
     &__list {
-      @include display-flex-layout(flex-start, flex-start, column);
+      flex-direction: column;
+      align-items: center;
     }
 
     &__item {
       margin-left: 0;
-      margin-bottom: 30px;
-      width: 100%;
+      margin-bottom: 25px;
     }
 
     &__link {
-      display: block;
-      width: 100%;
+      font-size: 20px;
+    }
+  }
+
+  .header__checkbox:checked ~ .menu {
+    right: 0;
+  }
+
+  // Layout conversion from row layout to stacked mobile configuration
+  .hero-block {
+    height: 480px;
+    &__title {
+      font-size: 34px;
+    }
+  }
+
+  .info-section {
+    margin: 40px auto;
+    
+    &__headline {
+      font-size: 24px;
+    }
+    
+    &__columns {
+      flex-direction: column; // Destopdagi 2 ta ustun mobil qurilmada bitta ustun bo'lib joylashadi
+      gap: 25px;
+    }
+  }
+
+  .video-card {
+    height: 420px;
+    &__title {
       font-size: 22px;
     }
   }
 
-  // Checkbox State trigger rule configuration
-  .header__toggle:checked ~ .navigation {
-    right: 0;
-  }
-
-  // Adaptive Typography Scale Down Rules
-  .text-section {
-    margin: 40px auto;
-
-    &__title {
-      font-size: 30px;
-      line-height: 1.4;
+  // Footer mobile stacked design flow
+  .footer {
+    &__container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 35px;
     }
 
-    &__description {
-      font-size: 16px;
+    &__copyright {
+      text-align: center;
     }
-  }
-
-  .video-section {
-    height: 360px;
-
-    &__heading {
-      font-size: 24px;
-      padding: 0 15px;
-    }
-  }
-}
-
-// Extreme Micro Mobile View Optimization
-@media screen and (max-width: $breakpoint-mobile) {
-  .text-section__title {
-    font-size: 24px;
-  }
-
-  .navigation {
-    width: 100%;
   }
 }
