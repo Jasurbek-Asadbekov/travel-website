@@ -1,0 +1,28 @@
+@media (max-width: $breakpoint-mobile) {
+  .header__burger-btn {
+    display: block; // Desktopda yashirin bo'lgan burger ko'rinadi
+  }
+
+  .menu {
+    display: none; // Default holatda yopik
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: $white-color;
+
+    &--open {
+      display: block; // Tugma bosilganda ochiladi
+    }
+
+    &__list {
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    &__item {
+      margin: 15px 0;
+    }
+  }
+}

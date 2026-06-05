@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loyiha Sahifasi</title>
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+  <body>
+    <!-- Semantik Header va Navigatsiya -->
+    <header class="header">
+      <div class="header__container">
+        <img
+          src="./assets/logo.png"
+          alt="Loyiha Logotipi"
+          class="header__logo"
+        />
+
+        <!-- Mobil qurilmalar uchun Burger Menu tugmasi -->
+        <button
+          class="header__burger-btn"
+          id="burgerBtn"
+          aria-label="Menuni ochish"
+        >
+          <span class="header__burger-line"></span>
+        </button>
+
+        <nav class="menu" id="topMenu">
+          <ul class="menu__list">
+            <li class="menu__item">
+              <a href="#" class="menu__link menu__link--active">Asosiy</a>
+            </li>
+            <li class="menu__item">
+              <a href="#" class="menu__link">Xizmatlar</a>
+            </li>
+            <li class="menu__item">
+              <a href="#" class="menu__link">Biz haqimizda</a>
+            </li>
+            <li class="menu__item">
+              <a href="#" class="menu__link">Kontaktlar</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Matnli Bo'lim -->
+      <article class="text-section">
+        <h1 class="text-section__title">
+          Zamonaviy Texnologiyalar <br />
+          Va Kelajak Imkoniyatlari
+        </h1>
+        <p class="text-section__desc">
+          Bu yerda loyihangiz haqida batafsil ma'lumot joylashadi. Figma
+          dizayniga qarab matnlarni o'zgartirishingiz shart emas, asosiysi
+          struktura to'g'ri bo'lishi.
+        </p>
+        <button class="text-section__btn">Batafsil</button>
+      </article>
+
+      <!-- Video Bo'limi (Video yo'q, background rasm va tugma bor) -->
+      <section class="video-section">
+        <h2 class="video-section__title">
+          Bizning Ish Jarayonimiz <br />
+          Videoda
+        </h2>
+        <button class="video-section__play-btn" aria-label="Videoni qo'yish">
+          &#9654;
+        </button>
+      </section>
+    </main>
+
+    <!-- Semantik Footer va Email havola -->
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__copy">&copy; 2026 Barcha huquqlar himoyalangan.</p>
+        <p class="footer__contact">
+          Bizga yozing:
+          <a href="mailto:info@example.com" class="footer__link"
+            >info@example.com</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobil burger menu funksionalligi uchun kichik skript
+      const burgerBtn = document.getElementById("burgerBtn");
+      const topMenu = document.getElementById("topMenu");
+
+      burgerBtn.addEventListener("click", () => {
+        topMenu.classList.toggle("menu--open");
+        burgerBtn.classList.toggle("header__burger-btn--close");
+      });
+    </script>
+  </body>
+</html>

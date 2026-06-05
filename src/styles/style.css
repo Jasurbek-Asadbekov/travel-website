@@ -1,0 +1,68 @@
+@keyframes logoEffect {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+.header__logo {
+  animation: logoEffect 6s infinite linear;
+}
+
+.text-section__btn,
+.video-section__play-btn {
+  transition: all 0.3s ease-in-out;
+}
+.text-section__btn:hover,
+.video-section__play-btn:hover {
+  transform: scale(1.1) rotate(5deg);
+  cursor: pointer;
+}
+
+.menu__list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu__item {
+  margin-left: 20px;
+}
+.menu__link {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  position: relative;
+  padding-bottom: 5px;
+  transition: all 0.3s ease-in-out;
+}
+.menu__link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: all 0.3s ease-in-out;
+}
+.menu__link:hover::after {
+  width: 100%;
+}
+
+@font-face {
+  font-family: Osvald;
+  src: url("../assets/fonts/font-osvald.ttf") format("truetype");
+}
+body {
+  margin: 0;
+  font-family: "Osvald", sans-serif;
+  background-color: #f8f9fa;
+}
+
+/*# sourceMappingURL=style.css.map */

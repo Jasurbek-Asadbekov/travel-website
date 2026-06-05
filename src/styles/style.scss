@@ -1,0 +1,19 @@
+@import "./kit/variables";
+@import "./kit/mixins";
+@import "header";
+@import "menu";
+@import "text-section";
+@import "video-section";
+@import "footer";
+
+// Global stillar barcha importlardan KEYIN turishi kerak
+@font-face {
+  font-family: Osvald;
+  src: url("../assets/fonts/font-osvald.ttf") format("truetype");
+}
+
+body {
+  margin: 0;
+  font-family: $font-main;
+  background-color: #f8f9fa;
+}
