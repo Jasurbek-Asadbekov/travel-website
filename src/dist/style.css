@@ -200,6 +200,13 @@ body {
   flex-direction: column;
   text-align: center;
 }
+.video-card__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+}
 .video-card__title {
   font-size: 28px;
   font-weight: 700;
