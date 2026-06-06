@@ -1,0 +1,12 @@
+@use "kit/variables" as *;
+@use "kit/mixins" as *;
+
+@media screen and (width <= 768px) {
+  .video-card {
+    height: 420px;
+
+    &__title {
+      font-size: 22px;
+    }
+  }
+}

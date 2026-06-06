@@ -1,0 +1,18 @@
+@use "kit/variables" as *;
+@use "kit/mixins" as *;
+
+@media screen and (width <= 768px) {
+  // Footer mobile stacked design flow
+  .footer {
+    &__container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 35px;
+    }
+
+    &__copyright {
+      text-align: center;
+    }
+  }
+}

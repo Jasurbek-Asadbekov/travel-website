@@ -1,6 +1,8 @@
 @use 'kit/variables' as *;
 @use 'kit/mixins' as *;
 
+@import "menu";
+
 @font-face {
   font-family: Oswald;
   src: url('../assets/fonts/font-osvald.ttf') format('truetype');
@@ -60,29 +62,6 @@ body {
   }
 }
 
-.menu {
-  &__list { 
-    display: flex; 
-    list-style: none; 
-  }
-
-  &__item { 
-    margin-left: 30px; 
-  }
-
-  &__link {
-    @include text-style-apply(14px, 500, 1, rgba($color-white-pure, 0.7));
-
-    text-decoration: none;
-    letter-spacing: 1px;
-    
-    &--active {
-      color: $color-white-pure;
-      border-bottom: 2px solid $color-white-pure;
-    }
-  }
-}
-
 // Hero qismi split-background (yonma-yon ikki rasm)
 .hero-block {
   width: 100%;
@@ -112,21 +91,32 @@ body {
     z-index: 5;
   }
 
-  &__badge {
-    width: 120px; 
-    height: 120px; 
-    border-radius: 50%;
-    border: 3px solid $color-white-pure;
-    background-color: rgba($color-green-brand, 0.85);
+&__badge {
+    width: 100px; 
+    height: 100px; 
+    border: 0 or !important;
+    background:transparent;
 
-    @include flex-align-center(center);
+    // Flexbox orqali rasm mutloq markazda turadi
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     margin-bottom: 25px;
+    
+    // MUHIM: Ichidagi rasm tashqariga chiqa olishi uchun overflow yopiq bo'lmasligi shart
+    overflow: visible; 
+    position: relative;
   }
 
   &__logo {
-    width: 70px; 
+    width: 180px; 
     height: auto;
+    max-width: none;
+    position: absolute;
+    position: relative;
+    z-index: 10;
+
     animation: infinite-logo-transform 15s infinite linear;
   }
 

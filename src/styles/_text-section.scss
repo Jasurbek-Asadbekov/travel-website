@@ -1,0 +1,11 @@
+
+
+// Tugmalar uchun Hover Transfomatsiyasi
+.text-section__btn, .video-section__play-btn {
+  @include transition-smooth;
+
+  &:hover {
+    transform: scale(1.1) rotate(5deg);
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,26 @@
+@use "kit/variables" as *;
+@use "kit/mixins" as *;
+
+@media screen and (width <= 768px) {
+  // Layout conversion from row layout to stacked mobile configuration
+  .hero-block {
+    height: 480px;
+
+    &__title {
+      font-size: 34px;
+    }
+  }
+
+  .info-section {
+    margin: 40px auto;
+
+    &__headline {
+      font-size: 24px;
+    }
+
+    &__columns {
+      flex-direction: column; // Desktopdagi 2 ta ustun mobil qurilmada bitta ustun bo'lib joylashadi
+      gap: 25px;
+    }
+  }
+}

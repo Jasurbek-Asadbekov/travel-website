@@ -1,0 +1,65 @@
+@use "kit/variables" as *;
+@use "kit/mixins" as *;
+
+.menu {
+  display: block; // Erkin joylashishi uchun
+
+  &__list {
+    display: flex !important; // Yonma-yon turishi uchun majburiy flex
+    flex-direction: row !important;
+    list-style: none !important; // Nuqtalarni mutloq yo'qotadi
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    margin-left: 30px; // So'zlar orasidagi masofa
+    list-style-type: none !important;
+  }
+
+  &__link {
+    display: inline-block;
+    text-decoration: none !important;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 5px;
+    
+    // Yozuv rangini oq qilish (Binafsha rang yo'qoladi!)
+    color: rgba(255, 255, 255, 0.7) !important; 
+    font-family: 'Oswald', sans-serif !important; // Menyu uchun Oswald shrifti
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase; // Hamma harflarni katta qiladi
+    transition: color 0.3s ease;
+
+    // Chiziq animatsiyasi
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #ffffff !important; 
+      transition: width 0.3s ease;
+    }
+
+    // Sichqoncha borganda chiziq chiqadi va rang yorqinlashadi
+    &:hover {
+      color: #ffffff !important;
+      
+      &::after {
+        width: 100%;
+      }
+    }
+
+    // Aktiv havola (ABOUT US) har doim yonib turishi uchun
+    &--active {
+      color: #ffffff !important;
+      
+      &::after {
+        width: 100% !important;
+      }
+    }
+  }
+}

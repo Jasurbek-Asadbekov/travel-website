@@ -1,0 +1,63 @@
+@use "kit/variables" as *;
+@use "kit/mixins" as *;
+
+@media screen and (width <= 768px) {
+  // Header Mobile View Settings
+  .header {
+    &__burger {
+      width: 25px;
+      height: 18px;
+      position: relative;
+      cursor: pointer;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    &__burger-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: $color-white-pure;
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background-color: $color-white-pure;
+        transition:
+          transform 0.3s ease,
+          top 0.3s ease;
+      }
+      &::before {
+        top: 0;
+      }
+      &::after {
+        bottom: 0;
+      }
+    }
+  }
+
+  // Hamburger active transform to close character symbol X
+  .header__checkbox:checked ~ .header__burger {
+    .header__burger-line {
+      background-color: transparent;
+
+      &::before {
+        transform: rotate(45deg);
+        top: 8px;
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+        bottom: 8px;
+      }
+    }
+  }
+}
